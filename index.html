@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎣 Pesca los Verbos — 100 испанских глаголов</title>
+<style>
+  :root{
+    --bg1:#0ea5e9; --bg2:#6366f1; --bg3:#14b8a6;
+    --ink:#0f172a; --paper:rgba(255,255,255,.92);
+    --accent:#f97316; --good:#16a34a; --bad:#ef4444;
+    --card:rgba(255,255,255,.14); --line:rgba(255,255,255,.25);
+    --shadow:0 18px 40px rgba(2,8,23,.28);
+    --font:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--font); color:#eef4ff; min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(20,184,166,.55), transparent 60%),
+      radial-gradient(1000px 700px at 110% 10%, rgba(249,115,22,.35), transparent 55%),
+      linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    background-attachment:fixed;
+  }
+  .bubbles{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+  .bubbles span{position:absolute;bottom:-60px;width:14px;height:14px;border-radius:50%;
+    background:rgba(255,255,255,.18);animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+
+  header{position:relative;z-index:1;text-align:center;padding:30px 16px 8px}
+  header h1{font-size:clamp(26px,5vw,44px);letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+  header p{max-width:720px;margin:10px auto 0;opacity:.92;font-size:16px;line-height:1.5}
+  .ribbon{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid var(--line);font-size:14px}
+
+  .stats{position:relative;z-index:1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 0;max-width:900px;padding:0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:118px;text-align:center;backdrop-filter:blur(6px)}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:12px;opacity:.85}
+
+  /* theme selector */
+  .themes{position:relative;z-index:1;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:18px auto 4px;max-width:1000px;padding:0 12px}
+  .tchip{cursor:pointer;border:1px solid var(--line);background:var(--card);color:#fff;
+    padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;transition:.2s;backdrop-filter:blur(6px);white-space:nowrap}
+  .tchip:hover{transform:translateY(-2px);background:rgba(255,255,255,.24)}
+  .tchip.active{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .setlabel{position:relative;z-index:1;text-align:center;font-size:13px;opacity:.9;margin-top:8px}
+
+  nav{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 4px;max-width:960px;padding:0 12px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--card);color:#fff;
+    padding:11px 16px;border-radius:14px;font-size:15px;font-weight:600;transition:.25s;backdrop-filter:blur(6px)}
+  .tab:hover{transform:translateY(-2px);background:rgba(255,255,255,.24)}
+  .tab.active{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+
+  main{position:relative;z-index:1;max-width:960px;margin:18px auto 60px;padding:0 14px}
+  .panel{display:none;animation:fade .4s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .box{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+  .box h2{font-size:22px;margin-bottom:4px}
+  .box .sub{color:#475569;font-size:14px;margin-bottom:18px}
+
+  .flash-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .flash{width:min(440px,92vw);height:270px;perspective:1200px;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:var(--shadow)}
+  .face.front{background:linear-gradient(150deg,#1e293b,#334155);color:#fff}
+  .face.back{background:linear-gradient(150deg,#fff7ed,#ffe4c7);color:#7c2d12;transform:rotateY(180deg);border:2px solid #fdba74}
+  .face .verb{font-size:44px;font-weight:800;letter-spacing:.5px}
+  .face .ru{font-size:19px;margin-top:6px;opacity:.92}
+  .face .ex{margin-top:14px;font-size:15px;font-style:italic;line-height:1.4}
+  .face .ex b{color:#b45309}
+  .face .conj{margin-top:10px;font-size:12.5px;opacity:.82;line-height:1.5}
+  .tag{position:absolute;top:12px;left:14px;font-size:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px}
+  .tag.irr{background:#fb7185;color:#fff}
+  .ctrls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;
+    background:var(--bg2);color:#fff;transition:.2s;box-shadow:0 8px 20px rgba(99,102,241,.4)}
+  button.btn:hover{transform:translateY(-2px)}
+  button.btn.ghost{background:#e2e8f0;color:#0f172a;box-shadow:none}
+  button.btn.orange{background:var(--accent);box-shadow:0 8px 20px rgba(249,115,22,.4)}
+  .progress{font-size:13px;color:#475569}
+
+  .q{font-size:20px;font-weight:700;margin-bottom:4px}
+  .qhint{color:#64748b;font-size:14px;margin-bottom:18px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .opt{cursor:pointer;border:2px solid #cbd5e1;background:#fff;border-radius:14px;padding:16px;font-size:18px;font-weight:600;
+    text-align:center;transition:.18s}
+  .opt:hover{border-color:var(--bg2);transform:translateY(-2px)}
+  .opt.correct{border-color:var(--good);background:#dcfce7;color:#14532d}
+  .opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+  .opt:disabled{cursor:default}
+  .feedback{margin-top:16px;font-size:16px;font-weight:600;min-height:24px}
+  .feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+
+  .conj-card{text-align:center}
+  .conj-card .inf{font-size:30px;font-weight:800}
+  .conj-card .pron{font-size:18px;color:#475569;margin:6px 0 18px}
+  .conj-card input{width:min(360px,90%);font-size:22px;padding:12px 14px;border-radius:12px;border:2px solid #cbd5e1;text-align:center}
+  .conj-card input:focus{outline:none;border-color:var(--bg2)}
+
+  .mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .mem-col h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#475569;margin-bottom:8px;text-align:center}
+  .mem-col .items{display:flex;flex-direction:column;gap:8px}
+  .mem-item{cursor:pointer;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:16px;font-weight:600;transition:.18s}
+  .mem-item:hover{border-color:var(--bg2)}
+  .mem-item.sel{border-color:var(--accent);background:#ffedd5}
+  .mem-item.done{opacity:.45;border-color:var(--good);background:#dcfce7;cursor:default}
+  .mem-item.bad{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .mem-status{text-align:center;margin-top:16px;font-weight:700;font-size:18px}
+
+  .grp{margin-bottom:18px}
+  .grp h3{font-size:15px;color:#475569;margin-bottom:8px;border-bottom:2px solid #e2e8f0;padding-bottom:4px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+  .chip{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:13.5px;cursor:pointer;transition:.18s}
+  .chip:hover{border-color:var(--bg2);transform:translateY(-2px)}
+  .chip b{display:block;font-size:16px;color:#0f172a}
+  .chip span{color:#64748b}
+  .chip span.cnj{display:block;margin-top:3px;color:#0f172a;font-weight:600;font-size:12px}
+
+  footer{position:relative;z-index:1;text-align:center;padding:10px 16px 40px;opacity:.85;font-size:13px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}.mem-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+  <h1>🎣 Pesca los Verbos</h1>
+  <p>Лови испанские глаголы на удочку! <b>100 базовых глаголов и тематические наборы</b> повседневной жизни — разбиты по темам и ситуациям и тренируются всеми способами.</p>
+  <div class="ribbon">🐟 ¡A pescar! — закинь удочку и поймай каждый глагол</div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="themes" id="themes"></div>
+<div class="setlabel" style="margin-top:10px">Ситуационные наборы</div>
+<div class="themes" id="situations"></div>
+<div class="setlabel" id="setLabel"></div>
+
+<nav id="nav">
+  <div class="tab active" data-tab="cards">🃏 Карточки</div>
+  <div class="tab" data-tab="guess">🎯 Угадай</div>
+  <div class="tab" data-tab="conjuga">✍️ Спряжение</div>
+  <div class="tab" data-tab="completa">📝 Дополни</div>
+  <div class="tab" data-tab="memoria">🧠 Память</div>
+  <div class="tab" data-tab="diccionario">📚 Словарь</div>
+  <div class="tab" data-tab="errores">🛠 Работа над ошибками</div>
+</nav>
+
+<main>
+  <section class="panel active" id="cards">
+    <div class="box">
+      <h2>🃏 Флеш-карточки</h2>
+      <div class="sub">Кликни по карточке, чтобы перевернуть её (испанский ⇄ русский + пример + спряжение). Листай стрелками.</div>
+      <div class="flash-wrap">
+        <div class="flash" id="flash"><div class="flash-inner" id="flashInner"></div></div>
+        <div class="ctrls">
+          <button class="btn ghost" id="prevCard">← Назад</button>
+          <button class="btn orange" id="flipCard">Перевернуть</button>
+          <button class="btn ghost" id="nextCard">Вперёд →</button>
+        </div>
+        <div class="progress" id="cardProg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="guess">
+    <div class="box">
+      <h2>🎯 Угадай глагол</h2>
+      <div class="sub">Я даю значение по-русски — выбери правильный испанский глагол из текущего набора.</div>
+      <div class="q" id="gQ"></div>
+      <div class="qhint" id="gHint"></div>
+      <div class="opts" id="gOpts"></div>
+      <div class="feedback" id="gFeed"></div>
+      <div class="ctrls" style="justify-content:center;margin-top:14px">
+        <button class="btn" id="gNext">Следующий →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="conjuga">
+    <div class="box">
+      <h2>✍️ Спряжение (Presente de indicativo)</h2>
+      <div class="sub">Напиши форму глагола для указанного местоимения. ⚡ — неправильный/со стяжением корня.</div>
+      <div class="conj-card">
+        <div class="inf" id="cInf"></div>
+        <div class="pron" id="cPron"></div>
+        <input id="cInput" autocomplete="off" placeholder="пиши здесь…" />
+        <div class="ctrls" style="justify-content:center;margin-top:16px">
+          <button class="btn" id="cCheck">Проверить</button>
+          <button class="btn ghost" id="cSkip">Подсказка</button>
+        </div>
+        <div class="feedback" id="cFeed" style="text-align:center"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="completa">
+    <div class="box">
+      <h2>📝 Дополни предложение</h2>
+      <div class="sub">Переведи смысл и вставь правильную форму глагола в пропуск.</div>
+      <div class="q" id="c2Q"></div>
+      <div class="qhint" id="c2Hint"></div>
+      <div class="opts" id="c2Opts"></div>
+      <div class="feedback" id="c2Feed"></div>
+      <div class="ctrls" style="justify-content:center;margin-top:14px">
+        <button class="btn" id="c2Next">Следующий →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="memoria">
+    <div class="box">
+      <h2>🧠 Игра «Память»</h2>
+      <div class="sub">Соедини испанский глагол с его русским значением. Кликни сначала слева, потом справа. (для больших наборов берётся выборка)</div>
+      <div class="mem-grid">
+        <div class="mem-col"><h3>🇪🇸 Español</h3><div class="items" id="memEs"></div></div>
+        <div class="mem-col"><h3>🇷🇺 Русский</h3><div class="items" id="memRu"></div></div>
+      </div>
+      <div class="mem-status" id="memStatus"></div>
+      <div class="ctrls" style="justify-content:center;margin-top:14px">
+        <button class="btn ghost" id="memReset">Заново 🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="diccionario">
+    <div class="box">
+      <h2>📚 Словарь-справочник</h2>
+      <div class="sub">Глаголы текущего набора с переводом и формами настоящего времени. Кликни по карточке, чтобы услышать 🔊.</div>
+      <div id="dict"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="errores">
+    <div class="box">
+      <h2>🛠 Работа над ошибками</h2>
+      <div class="sub">Здесь собираются ошибки из всех упражнений. Тренировка состоит только из глаголов из списка ошибок: значение, спряжение и предложения. После завершения тренировки глагол удаляется, если он был решён правильно без повторной ошибки.</div>
+      <div class="q" id="errorSummary"></div>
+      <div class="ctrls" style="justify-content:center;margin:14px 0">
+        <button class="btn orange" id="errorStart">Начать тренировку ошибок</button>
+      </div>
+      <div id="errorExercise" style="display:none">
+        <div class="progress" id="eProgress"></div>
+        <div class="q" id="eQ"></div>
+        <div class="qhint" id="eHint"></div>
+        <div class="opts" id="eOpts"></div>
+        <div class="feedback" id="eFeed"></div>
+        <div class="ctrls" style="justify-content:center;margin-top:14px">
+          <button class="btn" id="eNext" style="display:none">Далее →</button>
+        </div>
+      </div>
+      <div id="errorList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Сделано с 🧡 для изучающих испанский · Прогресс сохраняется в твоём браузере.</footer>
+
+<script>
+/* ===================== ТЕМЫ ===================== */
+const THEMES = [
+  {id:'todo', name:'🌟 Все глаголы',      sub:'Все глаголы сразу'},
+  {id:'base', name:'⭐ Базовые 25',        sub:'Самые важные'},
+  {id:'I', name:'🌱 Жизнь и состояние',   sub:'Бытие и изменения'},
+  {id:'A', name:'🗣 Общение',              sub:'Речь, разговор'},
+  {id:'B', name:'🚶 Движение',            sub:'Перемещение'},
+  {id:'C', name:'💗 Чувства',             sub:'Эмоции'},
+  {id:'D', name:'🏠 Дом и быт',           sub:'Дом, рутина'},
+  {id:'E', name:'🍽 Еда',                 sub:'Еда и напитки'},
+  {id:'F', name:'💼 Учёба и работа',      sub:'Учёба, труд'},
+  {id:'G', name:'🧠 Мысли',               sub:'Думать, знать'},
+  {id:'H', name:'🛒 Покупки',             sub:'Деньги, магазин'},
+  {id:'tennis', name:'🎾 Теннис',         sub:'Удары, подача и движение'},
+  {id:'moto', name:'🏍 Мотоцикл',         sub:'Завод, управление и парковка'},
+  {id:'restaurant', name:'🍽 Ресторан',   sub:'Бронь, заказ и счёт'},
+  {id:'drive', name:'🚗 За рулём',        sub:'Управление автомобилем'},
+  {id:'shop', name:'🛍 В магазине',       sub:'Покупки, цена и возврат'},
+  {id:'bank', name:'🏦 В банке',          sub:'Счёт, перевод и кредит'},
+  {id:'horse', name:'🐎 Конная тренировка', sub:'Езда и уход за лошадью'}
+];
+const THEME_NAME = {I:'🌱 Жизнь и состояние',A:'🗣 Общение',B:'🚶 Движение',C:'💗 Чувства',D:'🏠 Дом и быт',E:'🍽 Еда',F:'💼 Учёба и работа',G:'🧠 Мысли',H:'🛒 Покупки',tennis:'🎾 Теннис',moto:'🏍 Мотоцикл',restaurant:'🍽 Ресторан',drive:'🚗 За рулём',shop:'🛍 В магазине',bank:'🏦 В банке',horse:'🐎 Конная тренировка'};
+const PRON = ["yo","tú","él/ella/usted","nosotros","vosotros","ellos/ellas/ustedes"];
+
+/* ===================== ГЛАГОЛЬНАЯ БАЗА =====================
+   irr: true = неправильный или со стяжением/чередованием в наст. времени
+   theme: основная тема; core:true = входит в Базовые 25.
+   Situational sets can also reuse verbs from other themes.                    */
+const VERBS = [
+  /* I — Жизнь и состояние */
+  {inf:"ser",     ru:"быть (постоянное качество)", irr:true,  theme:"I", core:true,  conj:["soy","eres","es","somos","sois","son"],          ex:"Yo <b>soy</b> estudiante. — Я студент."},
+  {inf:"estar",   ru:"быть (временно, место, состояние)", irr:true, theme:"I", core:true, conj:["estoy","estás","está","estamos","estáis","están"], ex:"Estoy en casa. — Я (сейчас) дома."},
+  {inf:"caer",    ru:"падать", irr:true,  theme:"I", core:true,  conj:["caigo","caes","cae","caemos","caéis","caen"],        ex:"Caigo al suelo. — Я падаю на пол."},
+  {inf:"vivir",   ru:"жить", irr:false, theme:"I", core:false, conj:["vivo","vives","vive","vivimos","vivís","viven"],       ex:"Vivo en Madrid. — Я живу в Мадриде."},
+  {inf:"nacer",   ru:"рождаться", irr:true,  theme:"I", core:false, conj:["nazco","naces","nace","nacemos","nacéis","nacen"], ex:"Él <b>nace</b> en mayo. — Он рождается в мае."},
+  {inf:"morir",   ru:"умирать", irr:true,  theme:"I", core:false, conj:["muero","mueres","muere","morimos","morís","mueren"], ex:"La flor <b>muere</b>. — Цветок умирает."},
+  {inf:"crecer",  ru:"расти", irr:true,  theme:"I", core:false, conj:["crezco","creces","crece","crecemos","crecéis","crecen"], ex:"Los niños <b>crecen</b>. — Дети растут."},
+  {inf:"quedar",  ru:"оставаться, находиться", irr:false,  theme:"I", core:false, conj:["quedo","quedas","queda","quedamos","quedáis","quedan"], ex:"Quedo en casa. — Я остаюсь дома."},
+
+  /* A — Общение */
+  {inf:"decir",   ru:"говорить", irr:true,  theme:"A", core:true,  conj:["digo","dices","dice","decimos","decís","dicen"],    ex:"Digo la verdad. — Я говорю правду."},
+  {inf:"ver",     ru:"видеть", irr:true,  theme:"A", core:true,  conj:["veo","ves","ve","vemos","veis","ven"],               ex:"Veo una película. — Я смотрю фильм."},
+  {inf:"oír",     ru:"слышать", irr:true,  theme:"A", core:true,  conj:["oigo","oyes","oye","oímos","oís","oyen"],           ex:"Oigo música. — Я слышу музыку."},
+  {inf:"contar",  ru:"считать, рассказывать", irr:true, theme:"A", core:true, conj:["cuento","cuentas","cuenta","contamos","contáis","cuentan"], ex:"Cuento los libros. — Я считаю книги."},
+  {inf:"prometer",ru:"обещать", irr:false, theme:"A", core:true, conj:["prometo","prometes","promete","prometemos","prometéis","prometen"], ex:"Prometo volver. — Я обещаю вернуться."},
+  {inf:"hablar",  ru:"говорить (разговаривать)", irr:false, theme:"A", core:false, conj:["hablo","hablas","habla","hablamos","habláis","hablan"], ex:"Hablo español. — Я говорю по-испански."},
+  {inf:"preguntar",ru:"спрашивать", irr:false, theme:"A", core:false, conj:["pregunto","preguntas","pregunta","preguntamos","preguntáis","preguntan"], ex:"Pregunto la hora. — Я спрашиваю время."},
+  {inf:"responder",ru:"отвечать", irr:false, theme:"A", core:false, conj:["respondo","respondes","responde","respondemos","respondéis","responden"], ex:"Respondo la pregunta. — Я отвечаю на вопрос."},
+  {inf:"contestar",ru:"отвечать (на звонок)", irr:false, theme:"A", core:false, conj:["contesto","contestas","contesta","contestamos","contestáis","contestan"], ex:"Contesto el teléfono. — Я отвечаю на звонок."},
+  {inf:"llamar",  ru:"звать, называть, звонить", irr:false, theme:"A", core:false, conj:["llamo","llamas","llama","llamamos","llamáis","llaman"], ex:"Me llamo Ana. — Меня зовут Анна."},
+  {inf:"escuchar",ru:"слушать", irr:false, theme:"A", core:false, conj:["escucho","escuchas","escucha","escuchamos","escucháis","escuchan"], ex:"Escucho música. — Я слушаю музыку."},
+  {inf:"pedir",   ru:"просить", irr:true,  theme:"A", core:false, conj:["pido","pides","pide","pedimos","pedís","piden"],     ex:"Pido ayuda. — Я прошу помощи."},
+  {inf:"mentir",  ru:"лгать", irr:true,  theme:"A", core:false, conj:["miento","mientes","miente","mentimos","mentís","mienten"], ex:"Él <b>miente</b>. — Он лжёт."},
+
+  /* B — Движение */
+  {inf:"ir",      ru:"идти, ехать", irr:true,  theme:"B", core:true,  conj:["voy","vas","va","vamos","vais","van"],          ex:"Voy al cine. — Я иду в кино."},
+  {inf:"venir",   ru:"приходить, приезжать", irr:true, theme:"B", core:true, conj:["vengo","vienes","viene","venimos","venís","vienen"], ex:"Vengo de Madrid. — Я приезжаю из Мадрида."},
+  {inf:"salir",   ru:"выходить, отправляться", irr:true, theme:"B", core:true, conj:["salgo","sales","sale","salimos","salís","salen"], ex:"Salgo de casa. — Я выхожу из дома."},
+  {inf:"partir",  ru:"уходить, уезжать; делить", irr:false, theme:"B", core:true, conj:["parto","partes","parte","partimos","partís","parten"], ex:"Parto mañana. — Я уезжаю завтра."},
+  {inf:"llegar",  ru:"прибывать, приходить", irr:false,  theme:"B", core:false, conj:["llego","llegas","llega","llegamos","llegáis","llegan"], ex:"Llego a tiempo. — Я прибываю вовремя."},
+  {inf:"volver",  ru:"возвращаться", irr:true,  theme:"B", core:false, conj:["vuelvo","vuelves","vuelve","volvemos","volvéis","vuelven"], ex:"Vuelvo pronto. — Я возвращаюсь скоро."},
+  {inf:"caminar", ru:"ходить (пешком)", irr:false, theme:"B", core:false, conj:["camino","caminas","camina","caminamos","camináis","caminan"], ex:"Caminamos a pie. — Мы ходим пешком."},
+  {inf:"correr",  ru:"бегать", irr:false, theme:"B", core:false, conj:["corro","corres","corre","corremos","corréis","corren"], ex:"Corren en el parque. — Они бегают в парке."},
+  {inf:"nadar",   ru:"плавать", irr:false, theme:"B", core:false, conj:["nado","nadas","nada","nadamos","nadáis","nadan"],    ex:"Nado en el mar. — Я плаваю в море."},
+  {inf:"entrar",  ru:"входить", irr:false, theme:"B", core:false, conj:["entro","entras","entra","entramos","entráis","entran"], ex:"Entra en la habitación. — Он входит в комнату."},
+  {inf:"subir",   ru:"подниматься", irr:false, theme:"B", core:false, conj:["subo","subes","sube","subimos","subís","suben"], ex:"Subimos la montaña. — Мы поднимаемся на гору."},
+  {inf:"bajar",   ru:"спускаться", irr:false, theme:"B", core:false, conj:["bajo","bajas","baja","bajamos","bajáis","bajan"], ex:"Bajas las escaleras. — Ты спускаешься по лестнице."},
+  {inf:"jugar",   ru:"играть", irr:true,  theme:"B", core:false, conj:["juego","juegas","juega","jugamos","jugáis","juegan"], ex:"Los niños <b>juegan</b>. — Дети играют."},
+
+  /* C — Чувства */
+  {inf:"querer",  ru:"хотеть", irr:true,  theme:"C", core:true,  conj:["quiero","quieres","quiere","queremos","queréis","quieren"], ex:"Quiero agua. — Я хочу воды."},
+  {inf:"sentir",  ru:"чувствовать", irr:true,  theme:"C", core:true, conj:["siento","sientes","siente","sentimos","sentís","sienten"], ex:"Siento frío. — Я чувствую холод."},
+  {inf:"amar",    ru:"любить", irr:false, theme:"C", core:false, conj:["amo","amas","ama","amamos","amáis","aman"],          ex:"Amo a mi familia. — Я люблю свою семью."},
+  {inf:"gustar",  ru:"нравиться", irr:false, theme:"C", core:false, conj:["gusto","gustas","gusta","gustamos","gustáis","gustan"], ex:"Me gusta el café. — Мне нравится кофе."},
+  {inf:"esperar", ru:"надеяться, ждать", irr:false, theme:"C", core:false, conj:["espero","esperas","espera","esperamos","esperáis","esperan"], ex:"Espero lo mejor. — Я надеюсь на лучшее."},
+  {inf:"creer",   ru:"верить", irr:false, theme:"C", core:false, conj:["creo","crees","cree","creemos","creéis","creen"], ex:"Creo en ti. — Я верю в тебя."},
+  {inf:"reír",    ru:"смеяться", irr:true,  theme:"C", core:false, conj:["río","ríes","ríe","reímos","reís","ríen"],       ex:"Reímos mucho. — Мы много смеёмся."},
+  {inf:"llorar",  ru:"плакать", irr:false, theme:"C", core:false, conj:["lloro","lloras","llora","lloramos","lloráis","lloran"], ex:"El niño llora. — Ребёнок плачет."},
+  {inf:"sonreír", ru:"улыбаться", irr:true,  theme:"C", core:false, conj:["sonrío","sonríes","sonríe","sonreímos","sonreís","sonríen"], ex:"Ella sonríe. — Она улыбается."},
+  {inf:"importar",ru:"иметь значение", irr:false, theme:"C", core:false, conj:["importo","importas","importa","importamos","importáis","importan"], ex:"No importa. — Не важно."},
+  {inf:"faltar",  ru:"не хватать", irr:false, theme:"C", core:false, conj:["falto","faltas","falta","faltamos","faltáis","faltan"], ex:"Me falta dinero. — Мне не хватает денег."},
+  {inf:"preferir",ru:"предпочитать", irr:true,  theme:"C", core:false, conj:["prefiero","prefieres","prefiere","preferimos","preferís","prefieren"], ex:"Prefiero el té. — Я предпочитаю чай."},
+  {inf:"divertir",ru:"развлекать(ся)", irr:true,  theme:"C", core:false, conj:["divierto","diviertes","divierte","divertimos","divertís","divierten"], ex:"Nos divertimos. — Мы развлекаемся."},
+
+  /* D — Дом и быт */
+  {inf:"tener",   ru:"иметь", irr:true,  theme:"D", core:true,  conj:["tengo","tienes","tiene","tenemos","tenéis","tienen"], ex:"Tengo un perro. — У меня есть собака."},
+  {inf:"poner",   ru:"класть, ставить", irr:true, theme:"D", core:true, conj:["pongo","pones","pone","ponemos","ponéis","ponen"], ex:"Pongo la mesa. — Я накрываю на стол."},
+  {inf:"traer",   ru:"приносить", irr:true, theme:"D", core:true, conj:["traigo","traes","trae","traemos","traéis","traen"], ex:"Traigo comida. — Я приношу еду."},
+  {inf:"dormir",  ru:"спать", irr:true,  theme:"D", core:true, conj:["duermo","duermes","duerme","dormimos","dormís","duermen"], ex:"Duermo ocho horas. — Я сплю 8 часов."},
+  {inf:"abrir",   ru:"открывать", irr:false, theme:"D", core:false, conj:["abro","abres","abre","abrimos","abrís","abren"],   ex:"Abro la puerta. — Я открываю дверь."},
+  {inf:"cerrar",  ru:"закрывать", irr:true,  theme:"D", core:false, conj:["cierro","cierras","cierra","cerramos","cerráis","cierran"], ex:"Cierro la ventana. — Я закрываю окно."},
+  {inf:"limpiar", ru:"убирать", irr:false, theme:"D", core:false, conj:["limpio","limpias","limpia","limpiamos","limpiáis","limpian"], ex:"Limpio la habitación. — Я убираю комнату."},
+  {inf:"lavar",   ru:"мыть, стирать", irr:false, theme:"D", core:false, conj:["lavo","lavas","lava","lavamos","laváis","lavan"], ex:"Lavo los platos. — Я мою посуду."},
+  {inf:"bañar",   ru:"купать(ся)", irr:false, theme:"D", core:false, conj:["baño","bañas","baña","bañamos","bañáis","bañan"], ex:"Me baño por la mañana. — Я купаюсь утром."},
+  {inf:"despertar",ru:"просыпаться", irr:true,  theme:"D", core:false, conj:["despierto","despiertas","despierta","despertamos","despertáis","despiertan"], ex:"El niño se despierta. — Ребёнок просыпается."},
+  {inf:"acostar", ru:"ложиться спать", irr:true,  theme:"D", core:false, conj:["acuesto","acuestas","acuesta","acostamos","acostáis","acuestan"], ex:"Me acuesto a las diez. — Я ложусь спать в 10."},
+  {inf:"levantar",ru:"вставать, поднимать", irr:false, theme:"D", core:false, conj:["levanto","levantas","levanta","levantamos","levantáis","levantan"], ex:"Nos levantamos temprano. — Мы встаём рано."},
+  {inf:"dejar",   ru:"оставлять, позволять", irr:false, theme:"D", core:false, conj:["dejo","dejas","deja","dejamos","dejáis","dejan"], ex:"Dejo las llaves. — Я оставляю ключи."},
+  {inf:"preparar",ru:"готовить, подготавливать", irr:false, theme:"D", core:false, conj:["preparo","preparas","prepara","preparamos","preparáis","preparan"], ex:"Mi madre prepara la cena. — Мама готовит ужин."},
+
+  /* E — Еда */
+  {inf:"comer",   ru:"есть", irr:false, theme:"E", core:false, conj:["como","comes","come","comemos","coméis","comen"],     ex:"Como una manzana. — Я ем яблоко."},
+  {inf:"beber",   ru:"пить", irr:false, theme:"E", core:false, conj:["bebo","bebes","bebe","bebemos","bebéis","beben"],     ex:"Bebes agua. — Ты пьёшь воду."},
+  {inf:"tomar",   ru:"брать, пить", irr:false, theme:"E", core:false, conj:["tomo","tomas","toma","tomamos","tomáis","toman"], ex:"Tomamos café. — Мы пьём кофе."},
+  {inf:"almorzar",ru:"обедать", irr:true,  theme:"E", core:false, conj:["almuerzo","almuerzas","almuerza","almorzamos","almorzáis","almuerzan"], ex:"Almuerzan ahora. — Они обедают сейчас."},
+  {inf:"cenar",   ru:"ужинать", irr:false, theme:"E", core:false, conj:["ceno","cenas","cena","cenamos","cenáis","cenan"],  ex:"Ceno a las nueve. — Я ужинаю в 9."},
+  {inf:"probar",  ru:"пробовать", irr:true,  theme:"E", core:false, conj:["pruebo","pruebas","prueba","probamos","probáis","prueban"], ex:"Pruebas la sopa. — Ты пробуешь суп."},
+  {inf:"cocinar", ru:"готовить (еду)", irr:false, theme:"E", core:false, conj:["cocino","cocinas","cocina","cocinamos","cocináis","cocinan"], ex:"Ella cocina rico. — Она готовит вкусно."},
+
+  /* F — Учёба и работа */
+  {inf:"hacer",   ru:"делать", irr:true,  theme:"F", core:true,  conj:["hago","haces","hace","hacemos","hacéis","hacen"],    ex:"Hago la tarea. — Я делаю уроки."},
+  {inf:"permitir",ru:"разрешать", irr:false, theme:"F", core:true, conj:["permito","permites","permite","permitimos","permitís","permiten"], ex:"Permito entrar. — Я разрешаю войти."},
+  {inf:"leer",    ru:"читать", irr:false, theme:"F", core:true, conj:["leo","lees","lee","leemos","leéis","leen"],          ex:"Leo un libro. — Я читаю книгу."},
+  {inf:"escribir",ru:"писать", irr:false, theme:"F", core:true, conj:["escribo","escribes","escribe","escribimos","escribís","escriben"], ex:"Escribo una carta. — Я пишу письмо."},
+  {inf:"trabajar",ru:"работать", irr:false, theme:"F", core:false, conj:["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"], ex:"Trabajo en una oficina. — Я работаю в офисе."},
+  {inf:"estudiar",ru:"учить(ся), изучать", irr:false, theme:"F", core:false, conj:["estudio","estudias","estudia","estudiamos","estudiáis","estudian"], ex:"Estudias español. — Ты учишь испанский."},
+  {inf:"aprender",ru:"учить(ся)", irr:false, theme:"F", core:false, conj:["aprendo","aprendes","aprende","aprendemos","aprendéis","aprenden"], ex:"Aprendemos español. — Мы учим испанский."},
+  {inf:"enseñar", ru:"учить, преподавать", irr:false, theme:"F", core:false, conj:["enseño","enseñas","enseña","enseñamos","enseñáis","enseñan"], ex:"Ella enseña a los niños. — Она учит детей."},
+  {inf:"ayudar",  ru:"помогать", irr:false, theme:"F", core:false, conj:["ayudo","ayudas","ayuda","ayudamos","ayudáis","ayudan"], ex:"Ayudo a mis amigos. — Я помогаю друзьям."},
+  {inf:"construir",ru:"строить", irr:true,  theme:"F", core:false, conj:["construyo","construyes","construye","construimos","construís","construyen"], ex:"Construyen una casa. — Они строят дом."},
+  {inf:"seguir",  ru:"следовать, продолжать", irr:true,  theme:"F", core:false, conj:["sigo","sigues","sigue","seguimos","seguís","siguen"], ex:"Sigo trabajando. — Я продолжаю работать."},
+  {inf:"conseguir",ru:"достигать, получать", irr:true,  theme:"F", core:false, conj:["consigo","consigues","consigue","conseguimos","conseguís","consiguen"], ex:"Consigues el objetivo. — Ты достигаешь цели."},
+
+  /* G — Мысли и знания */
+  {inf:"poder",   ru:"мочь", irr:true,  theme:"G", core:true,  conj:["puedo","puedes","puede","podemos","podéis","pueden"],  ex:"Puedo ayudarte. — Я могу помочь тебе."},
+  {inf:"saber",   ru:"знать (факт, информацию)", irr:true, theme:"G", core:true, conj:["sé","sabes","sabe","sabemos","sabéis","saben"], ex:"Sé la respuesta. — Я знаю ответ."},
+  {inf:"pensar",  ru:"думать", irr:true,  theme:"G", core:false, conj:["pienso","piensas","piensa","pensamos","pensáis","piensan"], ex:"Pienso en ti. — Я думаю о тебе."},
+  {inf:"entender",ru:"понимать", irr:true,  theme:"G", core:false, conj:["entiendo","entiendes","entiende","entendemos","entendéis","entienden"], ex:"Él entiende la lección. — Он понимает урок."},
+  {inf:"recordar",ru:"помнить, напоминать", irr:true,  theme:"G", core:false, conj:["recuerdo","recuerdas","recuerda","recordamos","recordáis","recuerdan"], ex:"Recordamos la historia. — Мы помним историю."},
+  {inf:"olvidar", ru:"забывать", irr:false, theme:"G", core:false, conj:["olvido","olvidas","olvida","olvidamos","olvidáis","olvidan"], ex:"Ella olvida los nombres. — Она забывает имена."},
+  {inf:"parecer", ru:"казаться", irr:true,  theme:"G", core:false, conj:["parezco","pareces","parece","parecemos","parecéis","parecen"], ex:"Esto parece fácil. — Это кажется лёгким."},
+  {inf:"conocer", ru:"знать (быть знакомым), знакомиться", irr:true, theme:"G", core:false, conj:["conozco","conoces","conoce","conocemos","conocéis","conocen"], ex:"Conozco esta ciudad. — Я знаю этот город."},
+  {inf:"elegir",  ru:"выбирать", irr:true,  theme:"G", core:false, conj:["elijo","eliges","elige","elegimos","elegís","eligen"], ex:"Eliges la película. — Ты выбираешь фильм."},
+  {inf:"decidir", ru:"решать", irr:false, theme:"G", core:false, conj:["decido","decides","decide","decidimos","decidís","deciden"], ex:"Decidimos juntos. — Мы решаем вместе."},
+
+  /* H — Покупки и деньги */
+  {inf:"dar",     ru:"давать", irr:true,  theme:"H", core:true,  conj:["doy","das","da","damos","dais","dan"],               ex:"Doy un regalo. — Я даю подарок."},
+  {inf:"gastar",  ru:"тратить", irr:false, theme:"H", core:false, conj:["gasto","gastas","gasta","gastamos","gastáis","gastan"], ex:"Gasto mucho. — Я трачу много."},
+  {inf:"llevar",  ru:"носить, нести, брать", irr:false, theme:"H", core:false, conj:["llevo","llevas","lleva","llevamos","lleváis","llevan"], ex:"Llevas gafas. — Ты носишь очки."},
+  {inf:"cobrar",  ru:"получать (деньги)", irr:false, theme:"H", core:false, conj:["cobro","cobras","cobra","cobramos","cobráis","cobran"], ex:"Él cobra el sueldo. — Он получает зарплату."},
+  {inf:"comprar", ru:"покупать", irr:false, theme:"H", core:false, conj:["compro","compras","compra","compramos","compráis","compran"], ex:"Compramos pan. — Мы покупаем хлеб."},
+  {inf:"vender",  ru:"продавать", irr:false, theme:"H", core:false, conj:["vendo","vendes","vende","vendemos","vendéis","venden"], ex:"Venden el coche. — Они продают машину."},
+  {inf:"pagar",   ru:"платить", irr:false,  theme:"H", core:false, conj:["pago","pagas","paga","pagamos","pagáis","pagan"],  ex:"Pago la cuenta. — Я плачу счёт."},
+  {inf:"mostrar", ru:"показывать", irr:true,  theme:"H", core:false, conj:["muestro","muestras","muestra","mostramos","mostráis","muestran"], ex:"Muéstrame la foto. — Покажи мне фото."},
+  {inf:"buscar",  ru:"искать", irr:false,  theme:"H", core:false, conj:["busco","buscas","busca","buscamos","buscáis","buscan"], ex:"Busco trabajo. — Я ищу работу."},
+  {inf:"ganar",   ru:"выигрывать, зарабатывать", irr:false, theme:"H", core:false, conj:["gano","ganas","gana","ganamos","ganáis","ganan"], ex:"Ella gana el partido. — Она выигрывает матч."},
+
+  /* Situational verbs — additional vocabulary for specific situations */
+  /* 🎾 Tennis */
+  {inf:"golpear", ru:"ударять (мяч, ракетку)", irr:false, theme:"tennis", core:false, conj:["golpeo","golpeas","golpea","golpeamos","golpeáis","golpean"], ex:"Yo <b>golpeo</b> la pelota. — Я ударяю мяч."},
+  {inf:"sacar",   ru:"подавать (в теннисе)", irr:false, theme:"tennis", core:false, conj:["saco","sacas","saca","sacamos","sacáis","sacan"], ex:"Yo <b>saco</b> la pelota. — Я подаю мяч."},
+  {inf:"devolver",ru:"отбивать, возвращать", irr:true,  theme:"tennis", core:false, conj:["devuelvo","devuelves","devuelve","devolvemos","devolvéis","devuelven"], ex:"Yo <b>devuelvo</b> la pelota. — Я отбиваю мяч."},
+  {inf:"saltar",  ru:"прыгать", irr:false, theme:"tennis", core:false, conj:["salto","saltas","salta","saltamos","saltáis","saltan"], ex:"Yo <b>salto</b> para golpear. — Я прыгаю, чтобы ударить."},
+  {inf:"mover",   ru:"двигать(ся)", irr:true,  theme:"tennis", core:false, conj:["muevo","mueves","mueve","movemos","movéis","mueven"], ex:"Yo <b>muevo</b> los pies. — Я двигаю ногами."},
+
+  /* 🏍 Motorcycle */
+  {inf:"arrancar",ru:"заводить(ся), начинать", irr:false, theme:"moto", core:false, conj:["arranco","arrancas","arranca","arrancamos","arrancáis","arrancan"], ex:"Yo <b>arranco</b> la moto. — Я завожу мотоцикл."},
+  {inf:"acelerar",ru:"ускорять(ся)", irr:false, theme:"moto", core:false, conj:["acelero","aceleras","acelera","aceleramos","aceleráis","aceleran"], ex:"Yo <b>acelero</b> en la recta. — Я ускоряюсь на прямой."},
+  {inf:"frenar",  ru:"тормозить", irr:false, theme:"moto", core:false, conj:["freno","frenas","frena","frenamos","frenáis","frenan"], ex:"Yo <b>freno</b> ante el semáforo. — Я торможу перед светофором."},
+  {inf:"cambiar", ru:"менять, переключать(ся)", irr:false, theme:"moto", core:false, conj:["cambio","cambias","cambia","cambiamos","cambiáis","cambian"], ex:"Yo <b>cambio</b> de marcha. — Я переключаю передачу."},
+  {inf:"girar",   ru:"поворачивать(ся)", irr:false, theme:"moto", core:false, conj:["giro","giras","gira","giramos","giráis","giran"], ex:"Yo <b>giro</b> a la derecha. — Я поворачиваю направо."},
+  {inf:"adelantar",ru:"обгонять", irr:false, theme:"moto", core:false, conj:["adelanto","adelantas","adelanta","adelantamos","adelantáis","adelantan"], ex:"Yo <b>adelanto</b> a otro coche. — Я обгоняю другую машину."},
+  {inf:"aparcar", ru:"парковать(ся)", irr:false, theme:"moto", core:false, conj:["aparco","aparcas","aparca","aparcamos","aparcáis","aparcan"], ex:"Yo <b>aparco</b> la moto. — Я паркую мотоцикл."},
+
+  /* 🍽 Restaurant */
+  {inf:"reservar",ru:"бронировать", irr:false, theme:"restaurant", core:false, conj:["reservo","reservas","reserva","reservamos","reserváis","reservan"], ex:"Yo <b>reservo</b> una mesa. — Я бронирую столик."},
+  {inf:"servir",  ru:"подавать (блюда)", irr:true,  theme:"restaurant", core:false, conj:["sirvo","sirves","sirve","servimos","servís","sirven"], ex:"Yo <b>sirvo</b> la cena. — Я подаю ужин."},
+  {inf:"recomendar",ru:"рекомендовать", irr:true,  theme:"restaurant", core:false, conj:["recomiendo","recomiendas","recomienda","recomendamos","recomendáis","recomiendan"], ex:"Yo <b>recomiendo</b> el plato. — Я рекомендую блюдо."},
+  {inf:"saborear",ru:"пробовать на вкус", irr:false, theme:"restaurant", core:false, conj:["saboreo","saboreas","saborea","saboreamos","saboreáis","saborean"], ex:"La clienta <b>saborea</b> el postre. — Клиентка пробует десерт."},
+  {inf:"echar",   ru:"добавлять, наливать", irr:false, theme:"restaurant", core:false, conj:["echo","echas","echa","echamos","echáis","echan"], ex:"Yo <b>echo</b> sal a la sopa. — Я добавляю соль в суп."},
+
+  /* 🚗 Driving */
+  {inf:"conducir",ru:"водить, управлять", irr:true,  theme:"drive", core:false, conj:["conduzco","conduces","conduce","conducimos","conducís","conducen"], ex:"Yo <b>conduzco</b> el coche. — Я вожу машину."},
+  {inf:"parar",   ru:"останавливать(ся)", irr:false, theme:"drive", core:false, conj:["paro","paras","para","paramos","paráis","paran"], ex:"Yo <b>paro</b> el coche. — Я останавливаю машину."},
+  {inf:"encender",ru:"включать, зажигать", irr:true,  theme:"drive", core:false, conj:["enciendo","enciendes","enciende","encendemos","encendéis","encienden"], ex:"Yo <b>enciendo</b> la luz. — Я включаю свет."},
+  {inf:"apagar",  ru:"выключать", irr:false, theme:"drive", core:false, conj:["apago","apagas","apaga","apagamos","apagáis","apagan"], ex:"Yo <b>apago</b> el motor. — Я выключаю двигатель."},
+
+  /* 🛍 Shop */
+  {inf:"costar",  ru:"стоить", irr:true,  theme:"shop", core:false, conj:["cuesto","cuestas","cuesta","costamos","costáis","cuestan"], ex:"Esto <b>cuesta</b> poco. — Это стоит недорого."},
+  {inf:"necesitar",ru:"нуждаться, быть нужным", irr:false, theme:"shop", core:false, conj:["necesito","necesitas","necesita","necesitamos","necesitáis","necesitan"], ex:"Yo <b>necesito</b> una bolsa. — Мне нужна сумка."},
+  {inf:"encontrar",ru:"находить", irr:true,  theme:"shop", core:false, conj:["encuentro","encuentras","encuentra","encontramos","encontráis","encuentran"], ex:"Yo <b>encuentro</b> la tienda. — Я нахожу магазин."},
+
+  /* 🏦 Bank */
+  {inf:"depositar",ru:"вносить (деньги)", irr:false, theme:"bank", core:false, conj:["deposito","depositas","deposita","depositamos","depositáis","depositan"], ex:"Yo <b>deposito</b> dinero. — Я вношу деньги."},
+  {inf:"retirar", ru:"снимать (деньги)", irr:false, theme:"bank", core:false, conj:["retiro","retiras","retira","retiramos","retiráis","retiran"], ex:"Yo <b>retiro</b> dinero. — Я снимаю деньги."},
+  {inf:"transferir",ru:"переводить (деньги)", irr:true,  theme:"bank", core:false, conj:["transfiero","transfieres","transfiere","transferimos","transferís","transfieren"], ex:"Yo <b>transfiero</b> dinero. — Я перевожу деньги."},
+  {inf:"firmar",  ru:"подписывать", irr:false, theme:"bank", core:false, conj:["firmo","firmas","firma","firmamos","firmáis","firman"], ex:"Yo <b>firmo</b> el contrato. — Я подписываю договор."},
+  {inf:"solicitar",ru:"запрашивать", irr:false, theme:"bank", core:false, conj:["solicito","solicitas","solicita","solicitamos","solicitáis","solicitan"], ex:"Yo <b>solicito</b> un préstamo. — Я запрашиваю кредит."},
+
+  /* 🐎 Horse riding */
+  {inf:"montar",  ru:"ездить верхом, садиться", irr:false, theme:"horse", core:false, conj:["monto","montas","monta","montamos","montáis","montan"], ex:"Yo <b>monto</b> a caballo. — Я скачу верхом."},
+  {inf:"cabalgar",ru:"ездить верхом", irr:false, theme:"horse", core:false, conj:["cabalgo","cabalgas","cabalga","cabalgamos","cabalgáis","cabalgan"], ex:"Yo <b>cabalgo</b> en el campo. — Я езжу верхом по полю."},
+  {inf:"galopar", ru:"галопировать", irr:false, theme:"horse", core:false, conj:["galopo","galopas","galopa","galopamos","galopáis","galopan"], ex:"Yo <b>galopo</b> en el campo. — Я галопирую по полю."},
+  {inf:"trotar",  ru:"двигаться рысью", irr:false, theme:"horse", core:false, conj:["troto","trotas","trota","trotamos","trotáis","trotan"], ex:"Yo <b>troto</b> en el campo. — Я иду рысью по полю."},
+  {inf:"cepillar",ru:"чистить, причесывать", irr:false, theme:"horse", core:false, conj:["cepillo","cepillas","cepilla","cepillamos","cepilláis","cepillan"], ex:"Yo <b>cepillo</b> al caballo. — Я чищу лошадь."},
+  {inf:"alimentar",ru:"кормить", irr:false, theme:"horse", core:false, conj:["alimento","alimentas","alimenta","alimentamos","alimentáis","alimentan"], ex:"Yo <b>alimento</b> al caballo. — Я кормлю лошадь."},
+  {inf:"cuidar",  ru:"ухаживать", irr:false, theme:"horse", core:false, conj:["cuido","cuidas","cuida","cuidamos","cuidáis","cuidan"], ex:"Yo <b>cuido</b> al caballo. — Я ухаживаю за лошадью."}
+];
+
+/* ===================== ПРЕДЛОЖЕНИЯ «Дополни» =====================
+   {ru, s (пропуск ___), v (инфинитив), p (индекс местоимения 0-5)}        */
+const FILLS = [
+  {ru:"Я — студент.", s:"Yo ___ estudiante.", v:"ser", p:0},
+  {ru:"Мы — друзья.", s:"Nosotros ___ amigos.", v:"ser", p:3},
+  {ru:"Я дома.", s:"Yo ___ en casa.", v:"estar", p:0},
+  {ru:"Они дома.", s:"Ellos ___ en casa.", v:"estar", p:5},
+  {ru:"Он падает на пол.", s:"Él ___ al suelo.", v:"caer", p:2},
+  {ru:"Я живу в Мадриде.", s:"Yo ___ en Madrid.", v:"vivir", p:0},
+  {ru:"Я рождаюсь весной.", s:"Yo ___ en primavera.", v:"nacer", p:0},
+  {ru:"Цветок умирает.", s:"La flor ___.", v:"morir", p:2},
+  {ru:"Дети растут быстро.", s:"Los niños ___ rápido.", v:"crecer", p:5},
+  {ru:"Я остаюсь дома.", s:"Yo ___ en casa.", v:"quedar", p:0},
+  {ru:"Я говорю правду.", s:"Yo ___ la verdad.", v:"decir", p:0},
+  {ru:"Я вижу горы.", s:"Yo ___ las montañas.", v:"ver", p:0},
+  {ru:"Я слышу птиц.", s:"Yo ___ los pájaros.", v:"oír", p:0},
+  {ru:"Он считает книги.", s:"Él ___ los libros.", v:"contar", p:2},
+  {ru:"Мы обещаем вернуться.", s:"Nosotros ___ volver.", v:"prometer", p:3},
+  {ru:"Я говорю по-испански.", s:"Yo ___ español.", v:"hablar", p:0},
+  {ru:"Ты спрашиваешь?", s:"¿Tú ___?", v:"preguntar", p:1},
+  {ru:"Она отвечает.", s:"Ella ___.", v:"responder", p:2},
+  {ru:"Я отвечаю на звонок.", s:"Yo ___ el teléfono.", v:"contestar", p:0},
+  {ru:"Меня зовут Анна.", s:"Me ___ Ana.", v:"llamar", p:2},
+  {ru:"Мы слушаем музыку.", s:"Nosotros ___ música.", v:"escuchar", p:3},
+  {ru:"Я прошу помощи.", s:"Yo ___ ayuda.", v:"pedir", p:0},
+  {ru:"Он лжёт.", s:"Él ___.", v:"mentir", p:2},
+  {ru:"Я иду в кино.", s:"Yo ___ al cine.", v:"ir", p:0},
+  {ru:"Я приезжаю из Мадрида.", s:"Yo ___ de Madrid.", v:"venir", p:0},
+  {ru:"Мы выходим в 8.", s:"Nosotros ___ a las ocho.", v:"salir", p:3},
+  {ru:"Они уезжают завтра.", s:"Ellos ___ mañana.", v:"partir", p:5},
+  {ru:"Я прибываю вовремя.", s:"Yo ___ a tiempo.", v:"llegar", p:0},
+  {ru:"Ты возвращаешься.", s:"Tú ___.", v:"volver", p:1},
+  {ru:"Мы ходим пешком.", s:"Nosotros ___ a pie.", v:"caminar", p:3},
+  {ru:"Они бегают в парке.", s:"Ellos ___ en el parque.", v:"correr", p:5},
+  {ru:"Я плаваю в море.", s:"Yo ___ en el mar.", v:"nadar", p:0},
+  {ru:"Он входит в комнату.", s:"Él ___ en la habitación.", v:"entrar", p:2},
+  {ru:"Мы поднимаемся на гору.", s:"Nosotros ___ la montaña.", v:"subir", p:3},
+  {ru:"Ты спускаешься.", s:"Tú ___", v:"bajar", p:1},
+  {ru:"Дети играют.", s:"Los niños ___", v:"jugar", p:5},
+  {ru:"Я хочу кофе.", s:"Yo ___ café.", v:"querer", p:0},
+  {ru:"Он чувствует холод.", s:"Él ___ frío.", v:"sentir", p:2},
+  {ru:"Я люблю тебя.", s:"Yo ___", v:"amar", p:0},
+  {ru:"Мне нравится этот фильм.", s:"Me ___ esta película.", v:"gustar", p:2},
+  {ru:"Я надеюсь на лучшее.", s:"Yo ___ lo mejor.", v:"esperar", p:0},
+  {ru:"Они верят нам.", s:"Ellos ___ en nosotros.", v:"creer", p:5},
+  {ru:"Мы смеёмся.", s:"Nosotros ___", v:"reír", p:3},
+  {ru:"Ребёнок плачет.", s:"El niño ___", v:"llorar", p:2},
+  {ru:"Она улыбается.", s:"Ella ___", v:"sonreír", p:2},
+  {ru:"Это не важно.", s:"No ___", v:"importar", p:2},
+  {ru:"Мне не хватает денег.", s:"Me ___ dinero.", v:"faltar", p:2},
+  {ru:"Я предпочитаю чай.", s:"Yo ___ el té.", v:"preferir", p:0},
+  {ru:"Мы развлекаемся.", s:"Nosotros nos ___", v:"divertir", p:3},
+  {ru:"У меня есть кошка.", s:"Yo ___ una gata.", v:"tener", p:0},
+  {ru:"Я накрываю на стол.", s:"Yo ___ la mesa.", v:"poner", p:0},
+  {ru:"Я приношу цветы.", s:"Yo ___ flores.", v:"traer", p:0},
+  {ru:"Ты спишь 8 часов.", s:"Tú ___ ocho horas.", v:"dormir", p:1},
+  {ru:"Он открывает дверь.", s:"Él ___ la puerta.", v:"abrir", p:2},
+  {ru:"Я закрываю окно.", s:"Yo ___ la ventana.", v:"cerrar", p:0},
+  {ru:"Мы убираем комнату.", s:"Nosotros ___ la habitación.", v:"limpiar", p:3},
+  {ru:"Она моет посуду.", s:"Ella ___ los platos.", v:"lavar", p:2},
+  {ru:"Я купаюсь утром.", s:"Yo me ___ por la mañana.", v:"bañar", p:0},
+  {ru:"Ребёнок просыпается.", s:"El niño se ___", v:"despertar", p:2},
+  {ru:"Я ложусь спать в 10.", s:"Yo me ___ a las diez.", v:"acostar", p:0},
+  {ru:"Мы встаём рано.", s:"Nosotros nos ___ temprano.", v:"levantar", p:3},
+  {ru:"Он оставляет ключи.", s:"Él ___ las llaves.", v:"dejar", p:2},
+  {ru:"Мама готовит ужин.", s:"Mi madre ___ la cena.", v:"preparar", p:2},
+  {ru:"Я ем яблоко.", s:"Yo ___ una manzana.", v:"comer", p:0},
+  {ru:"Ты пьёшь воду.", s:"Tú ___ agua.", v:"beber", p:1},
+  {ru:"Мы пьём кофе.", s:"Nosotros ___ café.", v:"tomar", p:3},
+  {ru:"Они обедают сейчас.", s:"Ellos ___ ahora.", v:"almorzar", p:5},
+  {ru:"Я ужинаю в 9.", s:"Yo ___ a las nueve.", v:"cenar", p:0},
+  {ru:"Ты пробуешь суп.", s:"Tú ___ la sopa.", v:"probar", p:1},
+  {ru:"Она готовит вкусно.", s:"Ella ___ rico.", v:"cocinar", p:2},
+  {ru:"Я делаю уроки.", s:"Yo ___ la tarea.", v:"hacer", p:0},
+  {ru:"Я разрешаю войти.", s:"Yo ___ entrar.", v:"permitir", p:0},
+  {ru:"Мы читаем книгу.", s:"Nosotros ___ un libro.", v:"leer", p:3},
+  {ru:"Они пишут письмо.", s:"Ellos ___ una carta.", v:"escribir", p:5},
+  {ru:"Я работаю в офисе.", s:"Yo ___ en una oficina.", v:"trabajar", p:0},
+  {ru:"Ты учишься в университете.", s:"Tú ___ en la universidad.", v:"estudiar", p:1},
+  {ru:"Мы учим испанский.", s:"Nosotros ___ español.", v:"aprender", p:3},
+  {ru:"Она учит детей.", s:"Ella ___ a los niños.", v:"enseñar", p:2},
+  {ru:"Я помогаю друзьям.", s:"Yo ___ a mis amigos.", v:"ayudar", p:0},
+  {ru:"Они строят дом.", s:"Ellos ___ una casa.", v:"construir", p:5},
+  {ru:"Я продолжаю работать.", s:"Yo ___ trabajando.", v:"seguir", p:0},
+  {ru:"Ты достигаешь цели.", s:"Tú ___ el objetivo.", v:"conseguir", p:1},
+  {ru:"Я могу помочь.", s:"Yo ___ ayudar.", v:"poder", p:0},
+  {ru:"Ты знаешь ответ?", s:"¿Tú ___ la respuesta?", v:"saber", p:1},
+  {ru:"Я думаю о тебе.", s:"Yo ___ en ti.", v:"pensar", p:0},
+  {ru:"Он понимает урок.", s:"Él ___ la lección.", v:"entender", p:2},
+  {ru:"Мы помним историю.", s:"Nosotros ___ la historia.", v:"recordar", p:3},
+  {ru:"Она забывает имена.", s:"Ella ___ los nombres.", v:"olvidar", p:2},
+  {ru:"Это кажется лёгким.", s:"Esto ___ fácil.", v:"parecer", p:2},
+  {ru:"Я знаю этот город.", s:"Yo ___ esta ciudad.", v:"conocer", p:0},
+  {ru:"Ты выбираешь фильм.", s:"Tú ___ la película.", v:"elegir", p:1},
+  {ru:"Мы решаем вместе.", s:"Nosotros ___ juntos.", v:"decidir", p:3},
+  {ru:"Она даёт подарок.", s:"Ella ___ un regalo.", v:"dar", p:2},
+  {ru:"Я трачу много.", s:"Yo ___ mucho.", v:"gastar", p:0},
+  {ru:"Ты носишь очки.", s:"Tú ___ gafas.", v:"llevar", p:1},
+  {ru:"Он получает зарплату.", s:"Él ___ el sueldo.", v:"cobrar", p:2},
+  {ru:"Мы покупаем хлеб.", s:"Nosotros ___ pan.", v:"comprar", p:3},
+  {ru:"Они продают машину.", s:"Ellos ___ el coche.", v:"vender", p:5},
+  {ru:"Я плачу счёт.", s:"Yo ___ la cuenta.", v:"pagar", p:0},
+  {ru:"Покажи мне фото.", s:"Me ___ la foto.", v:"mostrar", p:2},
+  {ru:"Я ищу работу.", s:"Yo ___ trabajo.", v:"buscar", p:0},
+  {ru:"Она выигрывает матч.", s:"Ella ___ el partido.", v:"ganar", p:2}
+];
+
+/* ===================== УТИЛИТЫ ===================== */
+const $ = s => document.querySelector(s);
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rand = n => Math.floor(Math.random()*n);
+const VMAP = {}; VERBS.forEach(v=>VMAP[v.inf]=v);
+
+/* A verb can belong to several situational sets without being duplicated. */
+const CONTEXT_SETS = {
+  tennis:     ["jugar","correr","golpear","sacar","devolver","saltar","mover"],
+  moto:       ["ir","arrancar","acelerar","frenar","cambiar","girar","adelantar","aparcar","conducir","parar"],
+  restaurant: ["pedir","comer","beber","tomar","pagar","traer","reservar","servir","recomendar","saborear","echar"],
+  drive:      ["conducir","arrancar","acelerar","frenar","cambiar","girar","adelantar","aparcar","parar","encender","apagar"],
+  shop:       ["comprar","buscar","elegir","pagar","costar","necesitar","encontrar","cambiar","devolver","probar"],
+  bank:       ["cobrar","pagar","depositar","retirar","transferir","firmar","solicitar","cambiar","abrir","cerrar"],
+  horse:      ["montar","cabalgar","galopar","trotar","saltar","correr","cepillar","alimentar","cuidar"]
+};
+
+function speak(text){
+  if(!window.speechSynthesis) return;
+  const u=new SpeechSynthesisUtterance(text); u.lang="es-ES"; u.rate=.9;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+}
+function verbsForTheme(id){
+  if(id==='todo') return VERBS;
+  if(id==='base') return VERBS.filter(v=>v.core);
+  if(CONTEXT_SETS[id]) return CONTEXT_SETS[id].map(inf=>VMAP[inf]).filter(Boolean);
+  return VERBS.filter(v=>v.theme===id);
+}
+function currentSet(){ return verbsForTheme(curTheme); }
+
+/* прогресс */
+const SKEY="pescaVerbos_v2";
+let stats={guess:0,guessOk:0,conj:0,conjOk:0,completa:0,completaOk:0,mem:0,errors:{}};
+try{
+  const saved=JSON.parse(localStorage.getItem(SKEY)||'{}');
+  if(saved && typeof saved==='object') Object.assign(stats,saved);
+}catch(e){}
+if(!stats.errors || typeof stats.errors!=='object' || Array.isArray(stats.errors)) stats.errors={};
+let errorSession=null;
+function saveStats(){localStorage.setItem(SKEY,JSON.stringify(stats));renderStats();renderErrorList();}
+function renderStats(){
+  const pct=(o,t)=> t? Math.round(o/t*100)+"%" : "—";
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${stats.guessOk}/${stats.guess}</b><span>🎯 Угадай (${pct(stats.guessOk,stats.guess)})</span></div>
+    <div class="stat"><b>${stats.conjOk}/${stats.conj}</b><span>✍️ Спряжение (${pct(stats.conjOk,stats.conj)})</span></div>
+    <div class="stat"><b>${stats.completaOk}/${stats.completa}</b><span>📝 Дополни (${pct(stats.completaOk,stats.completa)})</span></div>
+    <div class="stat"><b>${stats.mem}</b><span>🧠 Игр «Память» пройдено</span></div>
+    <div class="stat"><b>${Object.keys(stats.errors).length}</b><span>🛠 Глаголов в работе над ошибками</span></div>`;
+}
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function recordError(inf,explanation,source){
+  const v=VMAP[inf];
+  if(!v) return;
+  const previous=stats.errors[inf]||{};
+  stats.errors[inf]={
+    count:(Number(previous.count)||0)+1,
+    ru:v.ru,
+    explanation:explanation,
+    source:source||'exercise'
+  };
+  if(errorSession && errorSession.active && errorSession.ids.includes(inf)){
+    const result=errorSession.results[inf]||{correct:false,repeated:false};
+    result.repeated=true;
+    errorSession.results[inf]=result;
+  }
+  saveStats();
+}
+
+/* ===================== ТЕМЫ: UI ===================== */
+let curTheme='todo';
+function buildThemes(){
+  $("#themes").innerHTML="";
+  $("#situations").innerHTML="";
+  THEMES.forEach(t=>{
+    const b=document.createElement("div");
+    b.className="tchip"+(t.id===curTheme?" active":"");
+    const n = verbsForTheme(t.id).length;
+    b.textContent = t.name+" · "+n;
+    b.onclick=()=>{ curTheme=t.id;
+      document.querySelectorAll(".tchip").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); applyTheme(); };
+    (CONTEXT_SETS[t.id] ? $("#situations") : $("#themes")).appendChild(b);
+  });
+}
+function applyTheme(){
+  const set=currentSet();
+  const t=THEMES.find(x=>x.id===curTheme);
+  $("#setLabel").textContent = "Набор: "+t.name+" — "+set.length+" глагол(ов) · "+(t.sub||"");
+  ci=0; renderCard();
+  newGuess(); newConj(); newCompleta(); buildMem(); renderDict();
+}
+
+/* ===================== TABS ===================== */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active"); $("#"+t.dataset.tab).classList.add("active");
+  });
+});
+
+/* ===================== CARDS ===================== */
+let ci=0;
+function renderCard(){
+  const set=currentSet(); const v=set[ci]; if(!v) return;
+  $("#flashInner").innerHTML=`
+    <div class="face front">
+      <div class="tag ${v.irr?'irr':''}">${v.irr?'⚡ неправильный':'✓ правильный'}</div>
+      <div class="verb">${v.inf}</div>
+      <div class="ru">${v.ru}</div>
+    </div>
+    <div class="face back">
+      <div class="tag">${THEME_NAME[v.theme]||'глагол'}</div>
+      <div class="verb" style="font-size:28px">${v.inf}</div>
+      <div class="ex">${v.ex}</div>
+      <div class="conj">${PRON.map((p,i)=>`${p} — ${v.conj[i]}`).join(" · ")}</div>
+    </div>`;
+  $("#cardProg").textContent = `Карточка ${ci+1} из ${set.length}`;
+}
+$("#flipCard").onclick=()=>$("#flash").classList.toggle("flipped");
+$("#flash").onclick=()=>$("#flash").classList.toggle("flipped");
+$("#prevCard").onclick=()=>{const s=currentSet();ci=(ci-1+s.length)%s.length;$("#flash").classList.remove("flipped");renderCard();};
+$("#nextCard").onclick=()=>{const s=currentSet();ci=(ci+1)%s.length;$("#flash").classList.remove("flipped");renderCard();};
+
+/* ===================== GUESS ===================== */
+let gAns=null;
+function newGuess(){
+  const set=currentSet();
+  gAns = set[rand(set.length)];
+  const others = shuffle(set.filter(v=>v.inf!==gAns.inf)).slice(0,3);
+  const opts = shuffle([gAns,...others]);
+  $("#gQ").textContent = "Какой глагол значит: «"+gAns.ru+"»?";
+  $("#gHint").textContent = "Выбери испанский вариант из набора";
+  $("#gFeed").textContent=""; $("#gFeed").className="feedback";
+  $("#gOpts").innerHTML="";
+  opts.forEach(o=>{
+    const b=document.createElement("div"); b.className="opt"; b.textContent=o.inf;
+    b.onclick=()=>{
+      if(b.disabled) return;
+      stats.guess++;
+      document.querySelectorAll("#gOpts .opt").forEach(x=>x.disabled=true);
+      if(o.inf===gAns.inf){b.classList.add("correct");stats.guessOk++;$("#gFeed").textContent="✅ Верно! "+gAns.inf;$("#gFeed").className="feedback ok";speak(gAns.inf);}
+      else{b.classList.add("wrong");
+        document.querySelectorAll("#gOpts .opt").forEach(x=>{if(x.textContent===gAns.inf)x.classList.add("correct");});
+        $("#gFeed").textContent="❌ Нет, правильно: "+gAns.inf;$("#gFeed").className="feedback no";
+        recordError(gAns.inf,"«"+gAns.ru+"» — это "+gAns.inf+", а не "+o.inf+".","guess");}
+      saveStats();
+    };
+    $("#gOpts").appendChild(b);
+  });
+}
+$("#gNext").onclick=newGuess;
+
+/* ===================== CONJUGA ===================== */
+let cV=null,cP=0;
+function newConj(){
+  const set=currentSet();
+  cV = set[rand(set.length)];
+  cP = rand(6);
+  $("#cInf").textContent = "Infinitivo: "+cV.inf + (cV.irr?"  ⚡":"");
+  $("#cPron").textContent = PRON[cP] + " →";
+  $("#cInput").value=""; $("#cInput").disabled=false; $("#cFeed").textContent=""; $("#cFeed").className="feedback";
+  $("#cInput").focus();
+}
+$("#cCheck").onclick=()=>{
+  const val=$("#cInput").value.trim().toLowerCase();
+  if(!val) return;
+  stats.conj++;
+  const corr=cV.conj[cP];
+  if(val===corr){stats.conjOk++;$("#cFeed").textContent="✅ "+PRON[cP]+" "+corr;$("#cFeed").className="feedback ok";speak(corr);}
+  else{$("#cFeed").textContent="❌ Правильно: "+PRON[cP]+" "+corr;$("#cFeed").className="feedback no";
+    recordError(cV.inf,"Для «"+PRON[cP]+"» форма глагола "+cV.inf+" — «"+corr+"».","conjuga");}
+  $("#cInput").disabled=true; saveStats();
+};
+$("#cSkip").onclick=()=>{$("#cFeed").textContent="💡 "+PRON[cP]+" → "+cV.conj[cP];$("#cFeed").className="feedback";speak(cV.conj[cP]);};
+$("#cInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#cCheck").click();});
+
+/* ===================== COMPLETA ===================== */
+let c2=null;
+function fillFromExample(v){
+  const match=v.ex.match(/<b>(.*?)<\/b>/);
+  if(!match) return null;
+  const form=match[1];
+  const p=v.conj.indexOf(form);
+  if(p<0) return null;
+  const parts=v.ex.split(' — ');
+  const sentence=parts[0].replace(/<\/?b>/g,'').replace(form,'___');
+  return {ru:parts[1]||v.ru,s:sentence,v:v.inf,p};
+}
+function themeFills(){
+  const set=currentSet(); const infs=new Set(set.map(v=>v.inf));
+  const result=FILLS.filter(f=>infs.has(f.v));
+  const covered=new Set(result.map(f=>f.v));
+  set.forEach(v=>{
+    if(!covered.has(v.inf)){
+      const generated=fillFromExample(v);
+      if(generated){ result.push(generated); covered.add(v.inf); }
+    }
+  });
+  return result;
+}
+function newCompleta(){
+  const fs=themeFills();
+  if(!fs.length){ $("#c2Q").textContent="В этом наборе нет упражнений."; $("#c2Opts").innerHTML=""; $("#c2Hint").textContent=""; return; }
+  c2 = fs[rand(fs.length)];
+  const v=VMAP[c2.v];
+  const ans=v.conj[c2.p];
+  $("#c2Q").textContent = "Переведи: «"+c2.ru+"»";
+  $("#c2Hint").textContent = c2.s.replace("___","______");
+  $("#c2Feed").textContent=""; $("#c2Feed").className="feedback";
+  $("#c2Opts").innerHTML="";
+  // варианты: правильный + 3 другие формы этого же глагола
+  const others=shuffle(v.conj.filter(f=>f!==ans)).slice(0,3);
+  shuffle([ans,...others]).forEach(o=>{
+    const b=document.createElement("div"); b.className="opt"; b.textContent=o;
+    b.onclick=()=>{
+      if(b.disabled) return;
+      stats.completa++;
+      document.querySelectorAll("#c2Opts .opt").forEach(x=>x.disabled=true);
+      if(o===ans){b.classList.add("correct");stats.completaOk++;
+        $("#c2Feed").textContent="✅ "+c2.s.replace("___",ans);$("#c2Feed").className="feedback ok";speak(ans);}
+      else{b.classList.add("wrong");
+        document.querySelectorAll("#c2Opts .opt").forEach(x=>{if(x.textContent===ans)x.classList.add("correct");});
+        $("#c2Feed").textContent="❌ Правильно: "+c2.s.replace("___",ans);$("#c2Feed").className="feedback no";
+        recordError(c2.v,"В предложении нужна форма «"+ans+"» ("+PRON[c2.p]+" "+c2.v+").","completa");}
+      saveStats();
+    };
+    $("#c2Opts").appendChild(b);
+  });
+}
+$("#c2Next").onclick=newCompleta;
+
+/* ===================== MEMORIA ===================== */
+let memSel=null, memPairs=0;
+function buildMem(){
+  let set=currentSet();
+  if(set.length>20){ set=shuffle(set).slice(0,20); } // выборка для играбельности
+  memPairs=0; memSel=null;
+  const es = shuffle(set.map((v,i)=>({t:v.inf,id:v.inf})));
+  const ru = shuffle(set.map((v,i)=>({t:v.ru,id:v.inf})));
+  const mk=(arr,side)=>arr.map(o=>{
+    const d=document.createElement("div"); d.className="mem-item"; d.textContent=o.t; d.dataset.id=o.id; d.dataset.side=side;
+    d.onclick=()=>memClick(d); return d;
+  });
+  $("#memEs").innerHTML=""; $("#memRu").innerHTML="";
+  mk(es,"es").forEach(e=>$("#memEs").appendChild(e));
+  mk(ru,"ru").forEach(r=>$("#memRu").appendChild(r));
+  $("#memStatus").textContent="Найдено пар: 0 / "+set.length;
+}
+function memClick(d){
+  if(d.classList.contains("done")||d.classList.contains("sel")) return;
+  if(!memSel){ memSel=d; d.classList.add("sel"); return; }
+  if(memSel.dataset.side===d.dataset.side){ memSel.classList.remove("sel"); memSel=d; d.classList.add("sel"); return; }
+  if(memSel.dataset.id===d.dataset.id){
+    memSel.classList.add("done"); d.classList.add("done");
+    memSel.classList.remove("sel"); memSel=null; memPairs++;
+    const total=$("#memEs").children.length;
+    $("#memStatus").textContent="Найдено пар: "+memPairs+" / "+total;
+    if(memPairs===total){ stats.mem++; saveStats(); $("#memStatus").textContent="🎉 Готово! Все пары пойманы!"; speak("¡Muy bien!"); }
+  } else {
+    d.classList.add("bad"); memSel.classList.add("bad");
+    const a=memSel, b=d;
+    const av=VMAP[a.dataset.id], bv=VMAP[b.dataset.id];
+    if(av && bv){
+      const explanation="«"+av.inf+"» — "+av.ru+"; «"+bv.ru+"» — это "+bv.inf+".";
+      recordError(av.inf,explanation,"memoria");
+      recordError(bv.inf,explanation,"memoria");
+    }
+    setTimeout(()=>{a.classList.remove("bad","sel");b.classList.remove("bad");},450);
+    memSel=null;
+  }
+}
+$("#memReset").onclick=buildMem;
+
+/* ===================== DICCIONARIO ===================== */
+function renderDict(){
+  const set=currentSet();
+  if(curTheme==='todo'){
+    let html="";
+    THEMES.filter(t=>t.id!=='todo'&&t.id!=='base').forEach(t=>{
+      const vs=verbsForTheme(t.id);
+      html+=`<div class="grp"><h3>${t.name}</h3><div class="list">`+
+        vs.map(v=>`<div class="chip" onclick="speak('${v.inf}')"><b>${v.inf} ${v.irr?'⚡':''}</b><span>${v.ru}</span><span class="cnj">${v.conj.join(" · ")}</span></div>`).join("")+
+        `</div></div>`;
+    });
+    $("#dict").innerHTML=html;
+  } else {
+    const vs=set;
+    const title = curTheme==='base' ? "⭐ Базовые 25" : THEME_NAME[curTheme];
+    $("#dict").innerHTML=`<div class="grp"><h3>${title}</h3><div class="list">`+
+      vs.map(v=>`<div class="chip" onclick="speak('${v.inf}')"><b>${v.inf} ${v.irr?'⚡':''}</b><span>${v.ru}</span><span class="cnj">${v.conj.join(" · ")}</span></div>`).join("")+
+      `</div></div>`;
+  }
+}
+
+/* ===================== РАБОТА НАД ОШИБКАМИ ===================== */
+function renderErrorList(){
+  const ids=Object.keys(stats.errors).filter(id=>VMAP[id]);
+  const active=errorSession && errorSession.active;
+  const start=$("#errorStart");
+  if(start) start.disabled=ids.length===0 || active;
+  if(!errorSession || !errorSession.active){
+    $("#errorSummary").textContent=ids.length
+      ? "В списке ошибок: "+ids.length+". Начни тренировку только с этими глаголами."
+      : "Ошибок нет — отличная работа! ✅";
+  }
+  const list=$("#errorList");
+  if(!list) return;
+  if(!ids.length){
+    list.innerHTML='<div class="sub">Здесь появятся ошибки из упражнений «Угадай», «Спряжение», «Дополни» и «Память».</div>';
+    return;
+  }
+  list.innerHTML='<div class="grp"><h3>Глаголы для повторения</h3><div class="list">'+ids.map(id=>{
+    const v=VMAP[id], e=stats.errors[id]||{};
+    return '<div class="chip" style="cursor:default"><b>'+escapeHtml(v.inf)+' '+(v.irr?'⚡':'')+'</b><span>'+escapeHtml(v.ru)+'</span><span class="cnj">Ошибок: '+(Number(e.count)||1)+'</span><span style="display:block;margin-top:6px;color:#7f1d1d;line-height:1.35">'+escapeHtml(e.explanation||'Повтори значение и формы глагола.')+'</span></div>';
+  }).join('')+'</div></div>';
+}
+function errorFormOptions(v,answer){
+  const others=shuffle(v.conj.filter(form=>form!==answer)).slice(0,3);
+  return shuffle([answer,...others]);
+}
+function errorFillFor(id){
+  return FILLS.find(f=>f.v===id) || fillFromExample(VMAP[id]);
+}
+function makeErrorQuestion(id){
+  const v=VMAP[id];
+  let type=["guess","conjuga","completa"][rand(3)];
+  if(type==='guess' && errorSession.ids.length<2) type='conjuga';
+  if(type==='completa' && !errorFillFor(id)) type='conjuga';
+  if(type==='guess'){
+    const others=shuffle(errorSession.ids.filter(x=>x!==id)).slice(0,3).map(x=>VMAP[x].inf);
+    return {id:id,answer:v.inf,question:"Какой глагол значит: «"+v.ru+"»?",hint:"Выбери глагол из списка ошибок",options:shuffle([v.inf,...others]),explanation:"«"+v.ru+"» — это "+v.inf+"."};
+  }
+  if(type==='completa'){
+    const f=errorFillFor(id);
+    const answer=v.conj[f.p];
+    return {id:id,answer:answer,question:"Переведи: «"+f.ru+"»",hint:f.s.replace("___","______"),options:errorFormOptions(v,answer),explanation:f.s.replace("___",answer)+" ("+PRON[f.p]+" "+v.inf+")"};
+  }
+  const p=rand(6), answer=v.conj[p];
+  return {id:id,answer:answer,question:"Infinitivo: "+v.inf+" · "+PRON[p]+" →",hint:v.ru,options:errorFormOptions(v,answer),explanation:PRON[p]+" "+v.inf+" → "+answer};
+}
+function renderErrorQuestion(){
+  if(!errorSession || !errorSession.active) return;
+  const id=errorSession.ids[errorSession.index];
+  const q=makeErrorQuestion(id);
+  errorSession.current=q;
+  errorSession.answered=false;
+  $("#eProgress").textContent="Вопрос "+(errorSession.index+1)+" из "+errorSession.ids.length;
+  $("#eQ").textContent=q.question;
+  $("#eHint").textContent=q.hint;
+  $("#eFeed").textContent="";
+  $("#eFeed").className="feedback";
+  $("#eNext").style.display="none";
+  $("#eOpts").innerHTML="";
+  q.options.forEach(option=>{
+    const b=document.createElement("div");
+    b.className="opt";
+    b.textContent=option;
+    b.onclick=()=>answerErrorOption(b);
+    $("#eOpts").appendChild(b);
+  });
+  $("#errorExercise").style.display="block";
+}
+function startErrorWorkout(){
+  if(errorSession && errorSession.active) return;
+  const ids=Object.keys(stats.errors).filter(id=>VMAP[id]);
+  if(!ids.length){ renderErrorList(); return; }
+  errorSession={active:true,ids:shuffle(ids),index:0,results:{},current:null,answered:false};
+  $("#errorSummary").textContent="Тренировка ошибок: "+ids.length+" глагол(ов). Отвечай без повторных ошибок.";
+  $("#errorStart").disabled=true;
+  $("#errorExercise").style.display="block";
+  renderErrorQuestion();
+}
+function answerErrorOption(button){
+  if(!errorSession || !errorSession.active || errorSession.answered) return;
+  const q=errorSession.current;
+  const correct=button.textContent===q.answer;
+  errorSession.answered=true;
+  document.querySelectorAll("#eOpts .opt").forEach(x=>{
+    x.disabled=true;
+    if(x.textContent===q.answer) x.classList.add("correct");
+  });
+  const result=errorSession.results[q.id]||{correct:false,repeated:false};
+  if(correct){
+    result.correct=true;
+    errorSession.results[q.id]=result;
+    $("#eFeed").textContent="✅ "+q.explanation;
+    $("#eFeed").className="feedback ok";
+    speak(q.answer);
+  }else{
+    button.classList.add("wrong");
+    result.correct=false;
+    result.repeated=true;
+    errorSession.results[q.id]=result;
+    recordError(q.id,"Повторная ошибка. "+q.explanation,"error");
+    $("#eFeed").textContent="❌ "+q.explanation;
+    $("#eFeed").className="feedback no";
+  }
+  $("#eNext").style.display="inline-block";
+  $("#eNext").textContent=errorSession.index===errorSession.ids.length-1?"Завершить →":"Далее →";
+}
+function nextErrorQuestion(){
+  if(!errorSession || !errorSession.active || !errorSession.answered) return;
+  errorSession.index++;
+  if(errorSession.index>=errorSession.ids.length) finishErrorWorkout();
+  else renderErrorQuestion();
+}
+function finishErrorWorkout(){
+  if(!errorSession) return;
+  const finished=errorSession;
+  const removed=[];
+  finished.ids.forEach(id=>{
+    const result=finished.results[id];
+    if(result && result.correct && !result.repeated && stats.errors[id]){
+      delete stats.errors[id];
+      removed.push(id);
+    }
+  });
+  errorSession=null;
+  $("#errorExercise").style.display="none";
+  saveStats();
+  $("#errorSummary").textContent="Тренировка завершена. Удалено из списка: "+removed.length+". Осталось глаголов: "+Object.keys(stats.errors).length+".";
+}
+
+/* ===================== BUBBLES ===================== */
+const bwrap=$("#bubbles");
+for(let i=0;i<18;i++){
+  const s=document.createElement("span");
+  s.style.left=Math.random()*100+"%";
+  const sz=6+Math.random()*22; s.style.width=sz+"px"; s.style.height=sz+"px";
+  s.style.animationDuration=(8+Math.random()*10)+"s"; s.style.animationDelay=(-Math.random()*12)+"s";
+  bwrap.appendChild(s);
+}
+
+/* ===================== СТАРТ ===================== */
+$("#errorStart").onclick=startErrorWorkout;
+$("#eNext").onclick=nextErrorQuestion;
+buildThemes();
+applyTheme();
+renderStats();
+renderErrorList();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7085fdc6a74034d',t:'MTc5ODM3NTAyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7085fdc6a74034d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
